@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>어린이 오디오북 - 하나님이 하준이를 사랑하신대</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #fdfbf7; color: #333; line-height: 1.7; padding: 20px; }
+    .container { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); overflow: hidden; }
+    
+    /* 헤더 및 표지 영역 */
+    .header { background: linear-gradient(135deg, #ffdf8e 0%, #ffb86c 100%); padding: 36px 24px; text-align: center; color: #4a2c00; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.7); padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+    .header h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .header p { font-size: 15px; opacity: 0.9; }
+
+    /* 오디오 플레이어 영역 */
+    .player-box { padding: 24px; background: #fff8eb; border-bottom: 1px solid #f0e6d6; position: sticky; top: 0; z-index: 10; }
+    audio { width: 100%; height: 42px; margin-bottom: 12px; }
+    .chapter-nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .chapter-btn { background: #fff; border: 1px solid #e6c896; color: #7a4b00; padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .chapter-btn:hover { background: #ffb86c; color: #fff; border-color: #ffb86c; }
+
+    /* 대본 본문 영역 */
+    .script-box { padding: 28px 24px; }
+    .scene-title { font-size: 18px; font-weight: 700; color: #d97706; margin: 28px 0 14px; padding-bottom: 6px; border-bottom: 2px dashed #fde68a; }
+    .scene-title:first-child { margin-top: 0; }
+    .line { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; padding: 8px 12px; border-radius: 12px; transition: background 0.2s; }
+    .line:hover { background: #fef9ee; }
+    .time { font-size: 12px; color: #9ca3af; min-width: 42px; padding-top: 4px; font-variant-numeric: tabular-nums; }
+    .speaker { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 6px; min-width: 58px; text-align: center; }
+    .sp-hajun { background: #dbeafe; color: #1e40af; }
+    .sp-friend { background: #dcfce7; color: #166534; }
+    .sp-bori { background: #fef3c7; color: #92400e; }
+    .sp-teacher { background: #f3e8ff; color: #6b21a8; }
+    .text { font-size: 16px; color: #1f2937; flex: 1; }
+
+    /* 푸터 */
+    .footer { text-align: center; padding: 20px; font-size: 13px; color: #888; background: #fafafa; border-top: 1px solid #eee; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 상단 표지 영역 -->
+  <div class="header">
+    <span class="badge">어린이 창작 오디오북</span>
+    <h1>하나님이 하준이를 사랑하신대</h1>
+    <p>하준이와 보리, 나비의 즐거운 교회 나들이 이야기</p>
+  </div>
+
+  <!-- 고정 오디오 플레이어 및 장면 이동 -->
+  <div class="player-box">
+    <!-- 같은 폴더에 audiobook.mp3 파일을 넣으면 재생됩니다 -->
+    <audio id="audioPlayer" controls>
+      <source src="audiobook.mp3" type="audio/mpeg" />
+      브라우저가 오디오 재생을 지원하지 않습니다.
+    </audio>
+    <div class="chapter-nav">
+      <button class="chapter-btn" onclick="jumpTo(0)">1장. 좋은 소식 (00:00)</button>
+      <button class="chapter-btn" onclick="jumpTo(55)">2장. 즐거운 찬양 (00:55)</button>
+      <button class="chapter-btn" onclick="jumpTo(143)">3장. 하준이의 기도 (02:23)</button>
+    </div>
+  </div>
+
+  <!-- 대본 영역 -->
+  <div class="script-box">
+    <div class="scene-title">1장. 좋은 소식 (요한복음 3장 16절)</div>
+    
+    <div class="line"><span class="time">00:00</span><span class="speaker sp-hajun">하준</span><span class="text">아, 심심해. 오늘은 뭐 하고 놀지?</span></div>
+    <div class="line"><span class="time">00:05</span><span class="speaker sp-friend">친구</span><span class="text">하준아, 나 오늘 정말 좋은 소식을 들었어.</span></div>
+    <div class="line"><span class="time">00:10</span><span class="speaker sp-hajun">하준</span><span class="text">좋은 소식? 그게 뭔데?</span></div>
+    <div class="line"><span class="time">00:14</span><span class="speaker sp-friend">친구</span><span class="text">하나님이 하준이를 아주 많이 사랑하신대. 맞아 맞아, 하나님은 우리 모두를 만드셨어.</span></div>
+    <div class="line"><span class="time">00:23</span><span class="speaker sp-hajun">하준</span><span class="text">정말? 나도 사랑하신다고?</span></div>
+    <div class="line"><span class="time">00:28</span><span class="speaker sp-friend">친구</span><span class="text">그럼! 하준이는 정말 소중하니까. 성경에 이렇게 쓰여 있어. "요한복음 3장 16절"</span></div>
+    <div class="line"><span class="time">00:39</span><span class="speaker sp-hajun">하준</span><span class="text">우와, 하나님이 정말 나를 사랑하시는구나!</span></div>
+    <div class="line"><span class="time">00:44</span><span class="speaker sp-friend">친구</span><span class="text">교회에 가면 친구들도 만나고 찬양도 해. 이번 주일에 우리랑 같이 가 볼래?</span></div>
+    <div class="line"><span class="time">00:51</span><span class="speaker sp-hajun">하준</span><span class="text">응, 같이 가자!</span></div>
+
+    <div class="scene-title">2장. 즐거운 찬양과 예배</div>
+
+    <div class="line"><span class="time">00:55</span><span class="speaker sp-teacher">선생님</span><span class="text">오늘은 찬양 시간! 다 같이 크게 불러요.</span></div>
+    <div class="line"><span class="time">01:01</span><span class="speaker sp-hajun">모두</span><span class="text">하나님 사랑해요 랄라랄라~</span></div>
+    <div class="line"><span class="time">01:04</span><span class="speaker sp-bori">보리</span><span class="text">아우우~!</span></div>
+    <div class="line"><span class="time">01:06</span><span class="speaker sp-hajun">하준</span><span class="text">보리야, 목소리가 너무 커!</span></div>
+    <div class="line"><span class="time">01:09</span><span class="speaker sp-bori">보리</span><span class="text">헤헤, 기뻐서 그랬어.</span></div>
+    <div class="line"><span class="time">01:13</span><span class="speaker sp-teacher">선생님</span><span class="text">이제 눈을 감고 기도해요. 쉿!</span></div>
+    <div class="line"><span class="time">01:18</span><span class="speaker sp-hajun">하준</span><span class="text">보리야, 꼬리 좀 멈춰 봐.</span></div>
+    <div class="line"><span class="time">01:20</span><span class="speaker sp-bori">보리</span><span class="text">미안, 꼬리가 기뻐서 못 멈춰!</span></div>
+    <div class="line"><span class="time">01:23</span><span class="speaker sp-teacher">선생님</span><span class="text">우리 함께 예배해요.</span></div>
+
+    <div class="scene-title">3장. 하준이의 고백과 기도</div>
+
+    <div class="line"><span class="time">01:27</span><span class="speaker sp-hajun">하준</span><span class="text">나비야, 보리야! 오늘 교회에서 정말 행복했어. 하나님이 하준이를 사랑하시니까! 이제 알겠어. 하나님은 정말 살아 계셔. 저는 오늘부터 하나님을 믿을래요.</span></div>
+    <div class="line"><span class="time">02:27</span><span class="speaker sp-hajun">기도</span><span class="text">사랑의 하나님, 오늘 예배드리게 해주셔서 감사합니다. 저를 사랑해 주시는 하나님을 믿어요. 예수님, 제 마음에 오셔서 저를 지켜주세요. 친구들과 가족을 사랑하게 도와주세요. 예수님의 이름으로 기도합니다. 아멘!</span></div>
+  </div>
+
+  <div class="footer">
+    © 2026 어린이 창작 오디오북 | All Rights Reserved.
+  </div>
+</div>
+
+<script>
+  function jumpTo(seconds) {
+    const player = document.getElementById('audioPlayer');
+    player.currentTime = seconds;
+    player.play();
+  }
+</script>
+
+</body>
+</html>
